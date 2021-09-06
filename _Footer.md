@@ -1,0 +1,3 @@
+[`smartmeter-datacollector`](https://github.com/scs/smartmeter-datacollector/):  [Wiki](Home)  |  [Releases](https://github.com/scs/smartmeter-datacollector/releases)  |  [Issues](https://github.com/scs/smartmeter-datacollector/issues)  |  [Discussions](https://github.com/scs/smartmeter-datacollector/discussions)
+
+[`smartmeter-datacollector-configurator`](https://github.com/scs/smartmeter-datacollector-configurator/):  [Releases](https://github.com/scs/smartmeter-datacollector-configurator/releases)  |  [Issues](https://github.com/scs/smartmeter-datacollector-configurator/issues)
