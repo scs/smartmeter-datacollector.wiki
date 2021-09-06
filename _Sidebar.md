@@ -4,6 +4,6 @@
   * [Demo](Demo-(Raspberry-Pi-Image))
   * [Configuration](Configuration)
     * [`smartmeter-datacollector-configurator`](smartmeter-datacollector-configurator)
-* [Features](TODO)
-* [Development](TODO)
-  * [Architecture & Design](TODO)
+* [Features](Features)
+* Development
+  * [Architecture & Design](Architecture-&-Design)
