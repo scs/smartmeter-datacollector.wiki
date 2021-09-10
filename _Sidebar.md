@@ -7,3 +7,4 @@
 * [Features](Features)
 * Development
   * [Architecture & Design](Architecture-&-Design)
+  * [Creating a Release](Creating-a-Release)
