@@ -12,7 +12,7 @@ We provide a customized [Raspberry Pi image](https://github.com/scs/smartmeter-d
 
 The following diagram illustrates this setup:
 
-TODO: include system arch image
+![System overview](images/system_overview_20210910.svg "System overview")
 
 # Setup Instructions
 
@@ -50,4 +50,4 @@ This setup allows the user to install the image on a Raspberry Pi and immediatel
 8. Open *Grafana* at `http://<Raspberry Pi IP/Hostname>:3000/` in your favorite browser or use the *Grafana* link on the configuration webinterface which directly opens a new browser window.
 9. On *Grafana* open the preinstalled dashboard, choose a time horizon and a refresh interval. Now, you are able to observe the measurements from your smart meter while they arrive periodically. The measurements are kept in the database for 7 days, you can therefore only inspect the data from the previous week.
 
-You are free to adjust the dashboard and other *Grafana* settings as you like. Your setup will be saved and kept on the Raspberry Pi as long as you use this image. A *Grafana* dashboard can also be exported to your computer and later imported again if you choose to flash an updated version of the Raspberry Pi image. Please follow the instructions in the [Grafana documentation](https://grafana.com/docs/grafana/latest/).
+You are free to adjust the dashboard and other *Grafana* settings as you like. Your setup will be kept on the Raspberry Pi as long as you use this image version. A *Grafana* dashboard can also be exported to your computer and later imported again if you choose to flash an updated version of the Raspberry Pi image. Please follow the instructions in the [Grafana documentation](https://grafana.com/docs/grafana/latest/).
