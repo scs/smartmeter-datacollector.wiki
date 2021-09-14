@@ -1,6 +1,6 @@
 # Introduction
 
-To simplify the process of generating a valid initial configuration the [*Smart Meter Data Collector Configurator*](https://github.com/scs/smartmeter-datacollector-configurator) webinterface can be used. It supports
+To simplify the process of generating a valid initial configuration for `smartmeter-datacollector` the [`smartmeter-datacollector-configurator`](https://github.com/scs/smartmeter-datacollector-configurator) web interface can be used. It supports
 * a graphical approach to manage the configuration
 * input validation to avoid invalid configurations
 * loading / saving / discarding a configuration
@@ -10,17 +10,17 @@ To simplify the process of generating a valid initial configuration the [*Smart 
 
 If you use our custom [Raspberry Pi Image](https://github.com/scs/smartmeter-datacollector-pi-gen) the configurator tool comes preinstalled.
 
-We also provide a Debian package and Python wheel. Please consult the [Readme](https://github.com/scs/smartmeter-datacollector-configurator) file.
+We also provide a Debian package and Python wheel. Please consult the [README](https://github.com/scs/smartmeter-datacollector-configurator) file.
 
 # How to Use
 
-The webinterface is accessible with the URL at `http://<Raspberry Pi IP|Hostname>:8000/`. Open the website in your favorite browser.
+The web interface is accessible with the URL at `http://<Raspberry Pi IP|Hostname>:8000/`. Open the website in your favorite browser.
 
 ## Authentication
 
 Whenever you interact, i.e. load or deploy configuration or restart the services, you need to authenticate yourself with a password. As long as you keep the website open and do not refresh the page the password is stored in the background and you do not have to enter it again.
 
-The default password is `smartmeter`, however we recommend changing it to a individual password as soon as possible.
+The default password is `smartmeter`, however we recommend changing it to an individual password as soon as possible.
 
 ### Change the Password
 
@@ -29,7 +29,7 @@ The default password is `smartmeter`, however we recommend changing it to a indi
 3. Enter a new password (8 or more characters) and repeat it in the next field.
 4. Submit by pressing *Change Password*. 
 
-A notification at the top of the page indicates whether the process was successful. If you encounter a *Authentication failed* message the old password entered before was not valid.
+A notification at the top of the page indicates whether the process was successful. If you encounter an *Authentication failed* message the old password entered before was not valid.
 
 ## Configurator
 
@@ -37,20 +37,20 @@ The page consists of controls at the top of the page to interact with the config
 
 ### General Settings
 
-* *Application Logger Level*: Defines the logging level the *Smart Meter Data Collector* application writes logs. (Default: `WARNING`)
+* *Application Logger Level*: Defines the logging level the `smartmeter-datacollector` writes logs. (Default: `WARNING`)
 
 ### Smart Meter Settings
 
-Here you can add, modify, remove smart meters that are attached to the device. By clicking on the green *+ Smart Meter* button a new smart meter configuration box appears. By clicking on the red trash bin symbol the corresponding box is removed again.
+Here you can add, modify or remove smart meters that are attached to the device. By clicking on the green *+ Smart Meter* button a new smart meter configuration box appears. By clicking on the red trash bin symbol the corresponding box is removed again.
 
 * *Type*: Select one of the supported meter types which matches the connected smart meter model.
-* *TTY USB Devices*: If a USB dongle of the attached smart meter is found it is listed here. Select one device of the list if available. By pressing the refresh button on the right side this list can be updated. \
+* *TTY USB Devices*: If a USB dongle of the attached smart meter is found it is listed here. Select one device from the list if available. By pressing the refresh button on the right side the list can be updated. \
 If however no devices are found but you know the device name enable option *Enter custom port* and enter the device name port in the above field.
 * *Decryption Key (optional)*: If the data pushed from the smart meter is encrypted the application needs to decrypt the messages first. With this option a key in the form of `000102030405060708090A0B0C0D0E0F` can be applied. If this field is left empty the application assumes that the received data is unencrypted.
 
 ### Data Sink Settings
 
-In the *Data Sinks* section the targets where the measurements are forwarded to are configured. Each sink type can be enabled once by clicking on the green **+** buttons or disabled by removing it with the red trash bin symbol.
+In the *Data Sinks* section the targets where the measurements are forwarded to are configured. Each sink type can be enabled once by clicking on the green **+** button or disabled by removing it with the red trash bin symbol.
 
 #### Logger Sink
 
@@ -79,11 +79,11 @@ By clicking the *Load Configuration* button the current configuration is loaded 
 
 ### Deploy Configuration
 
-The *Deploy Configuration* button uploads the visible settings to the backend. If this process and the validation is successful the old configuration file is overwritten and the *Smart Meter Data Collector* service is automatically restarted.
+The *Deploy Configuration* button uploads the visible settings to the backend. If this process and the validation are successful the old configuration file is overwritten and the `smartmeter-datacollector` service is automatically restarted.
 
 ### Restart Data Collector
 
-This button restarts the *Smart Meter Collector* service without applying a new configuration.
+This button restarts the `smartmeter-datacollector` service without applying a new configuration.
 
 ### Restart Demo
 
