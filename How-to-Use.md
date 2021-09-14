@@ -11,7 +11,6 @@ Go to [Demo (Raspberry Pi Image)](Demo-(Raspberry-Pi-Image)) to find instruction
 # Smart Meter Data Collector Application
 
 ## Run manually
-*Smart Meter 
 You can manually run `smartmeter-datacollector` with the following command:
 ```
 smartmeter-datacollector --config datacollector.ini

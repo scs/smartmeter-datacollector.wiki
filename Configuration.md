@@ -1,4 +1,4 @@
-To properly run the `smartmeter-datacollector` a `.ini` configuration file is required. This file can either be written manually or generated with the *Smart Meter Data Collector Configurator* web interface.
+To properly run the `smartmeter-datacollector` a `.ini` configuration file is required. This file can either be written manually or generated with the `smartmeter-datacollector-configurator` web interface.
 
 ## Using Smart Meter Data Collector Configurator
 
