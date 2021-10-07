@@ -58,6 +58,8 @@ influx
 ALTER RETENTION POLICY oneweek ON smartmeter DURATION <duration>
 ```
 
-Note: To change the resolution of the measurements in *Grafana* edit the corresponding panel and modify the `time(30s)` in the matching query.
-
 You are free to adjust the dashboard and other *Grafana* settings as you like. Your setup will be kept on the Raspberry Pi as long as you use this image version. A *Grafana* dashboard can also be exported to your computer and later imported again if you choose to flash an updated version of the Raspberry Pi image. Please follow the instructions in the [Grafana documentation](https://grafana.com/docs/grafana/latest/).
+
+To change the resolution of the measurements in *Grafana* edit the corresponding panel and modify the `time(30s)` in the matching query.
+
+A second preinstalled *Grafana* dashboard called *Schema Overview* lists all the available smart meters and measurement type names.
