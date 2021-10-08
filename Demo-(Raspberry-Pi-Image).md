@@ -48,18 +48,30 @@ This setup allows the user to install the image on a Raspberry Pi and immediatel
 
    After deploying the configuration measurements sent by the smart meter should be forwarded to the demo applications.
 8. Open *Grafana* at `http://<Raspberry Pi IP/Hostname>:3000/` in your favorite browser or use the *Grafana* link on the configuration web interface which directly opens a new browser window. Enter the default username `admin` and password `admin` and set a new password in the next window.
-9. On *Grafana* open the preinstalled dashboard, choose a time horizon and a refresh interval. Now, you are able to observe the measurements from your smart meter while they arrive periodically. The measurements are kept in the database for 7 days, you can therefore only inspect the data from the previous week.
+9. On *Grafana* open the preinstalled dashboard, choose a time horizon and a refresh interval. Now, you are able to observe the measurements from your smart meter while they arrive periodically. The measurements are kept in the database for 7 days, you can therefore only inspect the data from the previous week. A second preinstalled *Grafana* dashboard called *Schema Overview* lists all the available smart meters and measurement type names.
 
-Note: If you need to change the retention time of the *InfluxDB*, i.e. that the measurements are stored longer or shorter than 7 days, open a SSH to your Raspberry Pi and execute the following commands:
+# Tweaking the Demo
+
+## InfluxDB Retention
+
+By default the retention time of the InfluxDB is set to 7 days (i.e. data is only stored for 7 days and deleted afterwards) to avoid running out of free disk space. If you need to change the retention time of the *InfluxDB* so that the measurements are stored longer or shorter than 7 days, open an SSH connection to your Raspberry Pi and execute the following commands:
 ```
-influx
 # opens a console
-# replace <duration> with for example 365d for a retention time of one year
+influx
+# replace <duration> with e.g. 365d for a retention time of one year
 ALTER RETENTION POLICY oneweek ON smartmeter DURATION <duration>
 ```
 
-You are free to adjust the dashboard and other *Grafana* settings as you like. Your setup will be kept on the Raspberry Pi as long as you use this image version. A *Grafana* dashboard can also be exported to your computer and later imported again if you choose to flash an updated version of the Raspberry Pi image. Please follow the instructions in the [Grafana documentation](https://grafana.com/docs/grafana/latest/).
+## Grafana Dashboard
 
-To change the resolution of the measurements in *Grafana* edit the corresponding panel and modify the `time(30s)` in the matching query.
+You are free to adjust the dashboard and other *Grafana* settings as you like. Your setup will be kept on the Raspberry Pi as long as you use this image version.
 
-A second preinstalled *Grafana* dashboard called *Schema Overview* lists all the available smart meters and measurement type names.
+### Export Dashboard
+
+A *Grafana* dashboard can also be exported to your computer and later imported again if you choose to flash an updated version of the Raspberry Pi image. Please follow the instructions in the [Grafana documentation](https://grafana.com/docs/grafana/latest/).
+
+### Change Resolution
+
+To change the resolution of the measurements in a *Grafana* dashboard edit the corresponding panel and modify the `time(30s)` in the matching query.
+
+
