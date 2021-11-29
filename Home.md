@@ -4,7 +4,8 @@ The acquired values can be forwarded to one or more data sinks like a MQTT broke
 The following smart meters are supported:
 
 * Landis+Gyr E450: \
-  Data pushed by smart meter over CII interface (wired M-Bus). Encoded with HDLC and DLMS/COSEM.
+  Data pushed by smart meter over CII interface (wired M-Bus). Encoded with HDLC and DLMS/COSEM. \
+  The [USB to M-Bus dongle (with RJ12 connector, option c)](https://zeta-eng.ch/produkte/interfaces/zeta-usb-interfaces/m-bus-slave/) has been used for development and tests. However, other Linux compatible USB M-Bus Slave dongles are possible as well.
   * Unencrypted data
   * Encrypted data
 
