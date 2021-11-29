@@ -8,6 +8,11 @@ The following smart meters are supported:
   The [USB to M-Bus dongle (with RJ12 connector, option c)](https://zeta-eng.ch/produkte/interfaces/zeta-usb-interfaces/m-bus-slave/) has been used for development and tests. However, other Linux compatible USB M-Bus Slave dongles are possible as well.
   * Unencrypted data
   * Encrypted data
+* Iskraemeco AM550: \
+  Data pushed by smart meter over [P1 interface (DSMR)](https://www.netbeheernederland.nl/_upload/Files/Slimme_meter_15_a727fce1f1.pdf). Encoded with HDLC (IEC 62056-46) and DLMS/COSEM. \
+    Use one of the widely available, Linux compatible, DSMR-to-USB dongles with a RJ12 connector.
+  * Unencrypted data
+  * Encrypted data
 
 The following data sinks are implemented:
 * MQTT (v3.1.1):
