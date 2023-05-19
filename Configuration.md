@@ -109,3 +109,50 @@ The possible values (i.e. log levels) are:
 * `WARNING`
 * `ERROR`
 * `FATAL`
+
+### Example Config
+
+```ini
+[reader0]
+# type of the connected smart meter
+type = lge450
+# serial port to which the smart meter is connected
+port = /dev/ttyUSB0
+# optional encryption key
+key = 
+
+[sink0]
+# type of the sink
+type = mqtt
+# host / IP address of the MQTT broker
+host = localhost
+# port of the MQTT broker
+port = 1883
+# whether to use TLS (Transport Layer Security)
+tls = False
+# optional path to the CA certificate used to validate the MQTT broker's certificate
+ca_file_path = 
+# whether to check the hostname of the MQTT broker against the certificate
+check_hostname = False
+# optional username for authentication with the MQTT broker
+username = 
+# optional password for authentication with the MQTT broker
+password = 
+# optional path to the client certificate for authentication with the MQTT broker
+client_cert_path = 
+# optional path to the private key for the client certificate for authentication with the MQTT broker
+client_key_path = 
+
+[sink1]
+# type of the sink
+type = logger
+# name of the logger
+name = DataLogger
+
+[logging]
+# log level configuration: DEBUG / INFO / WARNING / ERROR
+default = WARNING
+smartmeter = WARNING
+collector = WARNING
+sink = WARNING
+```
