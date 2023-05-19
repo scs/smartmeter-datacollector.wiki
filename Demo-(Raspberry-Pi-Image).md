@@ -19,8 +19,9 @@ The following diagram illustrates this setup:
 This setup allows the user to install the image on a Raspberry Pi and immediately get started with receiving data from the smart meter. The following steps are required:
 
 1. Download the Raspberry Pi image from the [latest release](https://github.com/scs/smartmeter-datacollector/releases).
-2. Flash the image on a (micro)SD card, e.g. using [Raspberry Pi Imager](https://www.raspberrypi.org/documentation/computers/getting-started.html#using-raspberry-pi-imager).
-   * Optional Raspberry Pi Imager: By pressing *<Ctrl+Shift+X>* some settings (e.g. hostname, Wi-Fi SSID & password) can be applied to the image.
+2. Flash the image on a (micro)SD card, using the [Raspberry Pi Imager](https://www.raspberrypi.org/documentation/computers/getting-started.html#using-raspberry-pi-imager).
+   * Since the version `bullseye` of Raspberry Pi OS no default user (e.g. pi) is available anymore and therefore needs to be created on first boot. Use the settings in the Raspberry Pi Imager to define this user in advance.
+   * Optional: Additionally some settings (e.g. hostname, Wi-Fi SSID & password, SSH) can be applied to the image.
 3. Since the image does not contain a desktop environment, it is handy to set up the network directly on the SD card before the first boot of the Raspberry Pi. By default, the Raspberry Pi connects itself to the LAN over Ethernet or Wi-Fi and requires an IP address from the router (DHCP).
    * Ethernet:
       * Dynamic IP (DHCP): No further modifications are required. The Raspberry Pi receives an IP address from the local router if an RJ-45 cable is attached.
