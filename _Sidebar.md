@@ -3,7 +3,7 @@
 * [How to Use](How-to-use)
   * [Demo](Demo-(Raspberry-Pi-Image))
   * [Configuration](Configuration)
-    * [`smartmeter-datacollector-configurator`](smartmeter-datacollector-configurator)
+    * [Web based Configuration](smartmeter-datacollector-configurator)
 * Development
   * [Architecture & Design](Architecture-&-Design)
   * [Creating a Release](Creating-a-Release)
