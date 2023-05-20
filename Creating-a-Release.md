@@ -41,8 +41,10 @@ To also provide a new Raspberry Pi image for the `smartmeter-datacollector` demo
 2. Update the version of `python3-smartmeter-datacollector_*_armhf.deb` and / or `python3-smartmeter-datacollector-configurator_*_armhf.deb` in `stage2/99-install-smartmeter-demo/00-run.sh` to match the new release(s). **Beware** that the version appears twice in the GitHub URL to the release artifact(s).
 3. Stage the changes to `stage2/99-install-smartmeter-demo/00-run.sh` with `git` and commit them using `git commit -m "bump <smartmeter-datacollector|smartmeter-datacollector-configurator> to vX.Y.Z"`
 4. Push the release commit to the Git repository's remote using `git push --tags origin smartmeter-datacollector-demo`
-
-Now you need to wait for the GitHub Action workflow of [smartmeter-datacollector-pi-gen](https://github.com/scs/smartmeter-datacollector-pi-gen) to finish to get the updated Raspberry Pi image as a build artifact. Once its ready download the artifact (as a `.zip`) and extract it to get the actual `.zip` archive containing the Raspberry Pi image (`.img`). Manually edit the previously created release of `smartmeter-datacollector` and attach the extracted `.zip` archive containing the Raspberry Pi image (`.img`) to the release.
+5. Now you need to wait for the GitHub Action workflow of [smartmeter-datacollector-pi-gen](https://github.com/scs/smartmeter-datacollector-pi-gen) to finish to get the updated Raspberry Pi image as a build artifact. 
+6. Once its ready download the artifact (as a `.zip`) and extract it to get the actual `.zip` archive containing the Raspberry Pi image (`.img`).
+7. Rename this `.zip` File to `smartmeter-datacollector-demo_<VERSION>_rpi_image-lite.zip`.
+8. Manually edit the previously created release in the `smartmeter-datacollector` repository and attach the extracted `.zip` archive containing the Raspberry Pi image (`.img`) to the release.
 
 ## Example
 * `smartmeter-datacollector-pi-gen`: [v0.6.0](https://github.com/scs/smartmeter-datacollector-pi-gen/commit/44c3101155ebc6b6c4f7a444fb44666be53a7b7d)
