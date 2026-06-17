@@ -25,8 +25,8 @@ The following command line arguments are supported:
 
 ### Configuration
 
-The configuration file can be located anywhere on the file system and can have any filename. If no `.ini` configuration file is specified a default configuration with the following options is used:
-* Landys+Gir E450 smart meter in unencrypted mode connected to `/dev/ttyUSB0`
+The configuration file can be located anywhere on the file system and can have any filename. If no `.ini` configuration file path is specified with the command a default configuration with the following options is used:
+* Landys+Gyr E450 smart meter in unencrypted mode connected to `/dev/ttyUSB0`
 * `LOGGER` sink
 * `MQTT` sink connected to a local broker without encryption or authentication
 
