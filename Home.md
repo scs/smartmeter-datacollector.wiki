@@ -1,4 +1,4 @@
-The `smartmeter-datacollector` tool is a Python3 software which allows you to continuously retrieve data from supported smart meters (listed below).
+The `smartmeter-datacollector` tool is a Python software which allows you to continuously retrieve data from supported smart meters (listed below).
 The acquired values can be forwarded to one or more data sinks like a MQTT broker or logger.
 
 The following smart meters are supported:
@@ -29,6 +29,8 @@ The following data sinks are implemented:
     * Unauthenticated
     * Authenticated with username / password
     * Authenticated with client certificate
+* MQTT RL-DSP: \
+  like MQTT sink but with topic- and payload-format specified in [VSE RL-DSP CH2024 document](https://www.strom.ch/de/media/15467/download)
 * Logger to `stdout`
 
-`smartmeter-datacollector` is fully configurable through a `.ini` configuration file. The [`smartmeter-datacollector-configurator`](https://github.com/scs/smartmeter-datacollector-configurator) webinterface can help to create and modify the configuration.
+`smartmeter-datacollector` is fully configurable through a `.ini` configuration file. The [`smartmeter-datacollector-configurator`](https://github.com/scs/smartmeter-datacollector-configurator) web-interface can help to create and modify the configuration.
