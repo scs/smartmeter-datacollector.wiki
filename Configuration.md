@@ -19,15 +19,22 @@ The default configuration for a smart meter is:
 [reader0]
 type = lge450
 port = /dev/ttyUSB0
+baudrate = 2400
 key = 
 ```
 
 * `type`: Type of the connected smart meter. \
     Possible values are:
     * `lge450`: L+G E450
+    * `lge570`: L+G E570
+    * `lge360`: L+G E360
+    * `iskraam550`: Iskra AM550
+    * `kamstrup_han`: Kamstrup HAN
+
 * `port`: Serial port to which the smart meter is connected.
     * On Linux this is usually a `/dev/ttyUSB*` device file.
     * On Windows this is a `COM*` port (the software has never been tested on Windows).
+* `baudrate`: (optional) override the individual default baudrate of the selected meter serial connection
 * `key`: (optional) If the data pushed from the smart meter is encrypted the `smartmeter-datacollector` needs to decrypt the messages first. With this option a key in the form of `000102030405060708090A0B0C0D0E0F` can be applied. If this setting is not defined `smartmeter-datacollector` assumes that the received data is unencrypted.
 
 ### Data Sink Section
@@ -45,11 +52,11 @@ The default configuration for a MQTT sink is:
 ```ini
 [sink0]
 type = mqtt
-host = localhost
+host = 127.0.0.1
 port = 1883
 tls = False
 ca_file_path = 
-check_hostname = False
+check_hostname = True
 username = 
 password = 
 client_cert_path = 
@@ -66,6 +73,25 @@ client_key_path =
     * `client_key_path`: (optional) Path to the private key for the client certificate for authentication at the MQTT broker.
 * `username`: (optional) Username for authentication at the MQTT broker.
 * `password`: (optional) Password for authentication at the MQTT broker.
+
+#### MQTT RL-DSP Sink
+
+This variant is similar to the above MQTT sink but its published topics and payloads are as specified in [VSE RL-DSP CH2024 document - section 6](https://www.strom.ch/de/media/15467/download). Set the `type` to `mqttrldsp`.
+
+* Topic structure: `dt/<topic_group>/<smartmeter_id>/ds`
+* Payload:
+  ```json
+  {
+    "meter": {
+    "ts": isoformat [with UTC offset],
+    "1.7.0": xxx.yyy,
+    "2.7.0": xxx.yyy,
+    }
+  }
+  ```
+
+Note: the `topic_group` can be configured in the MQTT sink config using this parameter
+
 
 #### Logger Sink
 
@@ -100,7 +126,7 @@ sink = WARNING
 The possible settings / modules are:
 * `default`: General log level in software (i.e. root logger)
 * `smartmeter`: Smart meter and utilities
-* `collector`: Bridge between smart meters and data sinks.
+* `collector`: Bridge between smart meters and data sinks
 * `sink`: Data sinks
 
 The possible values (i.e. log levels) are:
