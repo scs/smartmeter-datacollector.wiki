@@ -43,7 +43,7 @@ The page consists of controls at the top of the page to interact with the config
 
 Here you can add, modify or remove smart meters that are attached to the device. By clicking on the green *+ Smart Meter* button a new smart meter configuration box appears. By clicking on the red trash bin symbol the corresponding box is removed again.
 
-* *Type*: Select one of the supported meter types which matches the connected smart meter model.
+* *Type*: Select one of the supported meter types that matches the connected smart meter model.
 * *TTY USB Devices*: If a USB dongle of the attached smart meter is found it is listed here. Select one device from the list if available. By pressing the refresh button on the right side the list can be updated. \
 If however no devices are found but you know the device name enable option *Enter custom port* and enter the device name port in the above field.
 * *Decryption Key (optional)*: If the data pushed from the smart meter is encrypted the application needs to decrypt the messages first. With this option a key in the form of `000102030405060708090A0B0C0D0E0F` can be applied. If this field is left empty the application assumes that the received data is unencrypted.
@@ -70,6 +70,8 @@ The available settings are:
 * *Use Authentication*: Required if authentication is enabled in MQTT broker. For now, only username/password method supported in configurator.
     * *MQTT Username*: Username for authentication at the MQTT broker.
     * *MQTT Password*: Password for authentication at the MQTT broker.
+* *Use standardized MQTT topic and payload (VSE RL-DSP CH2024)*: Enabling this option uses the standard recommended by VSE for the MQTT topic and payload described [here](https://github.com/scs/smartmeter-datacollector/wiki/Configuration#mqtt-rl-dsp-sink).
+    * *Group in MQTT-topic (optinal)*: Sets the `topic_group` part of the MQTT topic. Must be alpha-numeric. Falls back to `building` if left empty.
 
 ## Controls
 
